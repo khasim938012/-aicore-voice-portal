@@ -341,5 +341,105 @@ export const SCHEMES = [
         eligibility: { status: ["Migrant Worker", "Unemployed Rural"] },
         formFields: ["Worker Name", "Job Card No", "Village Name"],
         applyLink: "https://pmgky.gov.in/"
+    },
+    // Adding 9 more to strictly meet the 30 minimum requirement
+    {
+        id: "pm-vaya-vandana",
+        title: "PM Vaya Vandana Yojana",
+        desc: "Pension scheme exclusively for senior citizens.",
+        fullDesc: "Pradhan Mantri Vaya Vandana Yojana (PMVVY) is a Pension Scheme announced by the Government of India exclusively for the senior citizens aged 60 years and above.",
+        state: "All",
+        docs: ["Aadhar Card", "Age Proof", "Bank Passbook"],
+        eligibility: { ageMin: 60 },
+        formFields: ["Senior Citizen Name", "Date of Birth", "Investment Amount", "Aadhar No"],
+        applyLink: "https://licindia.in/"
+    },
+    {
+        id: "swachh-bharat",
+        title: "Swachh Bharat Mission (Gramin)",
+        desc: "Financial assistance for toilet construction.",
+        fullDesc: "To accelerate the efforts to achieve universal sanitation coverage and to put focus on sanitation, providing Rs 12000 for construction of individual household latrines.",
+        state: "All",
+        docs: ["Aadhar Card", "BPL Ration Card"],
+        eligibility: { area: ["Rural"], incomeCategory: ["BPL"] },
+        formFields: ["Head of Family", "Village Name", "Aadhar Number"],
+        applyLink: "https://sbm.gov.in/"
+    },
+    {
+        id: "pm-shram-yogi",
+        title: "PM Shram Yogi Maandhan",
+        desc: "Pension scheme for unorganized workers.",
+        fullDesc: "A voluntary and contributory pension scheme for unorganized workers for entry age of 18 to 40 years with monthly income of Rs.15000 or less.",
+        state: "All",
+        docs: ["Aadhar Card", "Savings Bank Account"],
+        eligibility: { sector: ["Unorganized"], ageMin: 18, ageMax: 40 },
+        formFields: ["Worker Name", "Occupation", "Date of Birth", "Bank IFSC"],
+        applyLink: "https://maandhan.in/"
+    },
+    {
+        id: "mudra-shishu",
+        title: "Mudra Loan (Shishu)",
+        desc: "Start-up loan up to Rs 50,000 for micro enterprises.",
+        fullDesc: "Loans given up to Rs 50,000 for individuals starting a new business or expanding an existing micro business.",
+        state: "All",
+        docs: ["Aadhar Card", "PAN Card", "Business Registration"],
+        eligibility: { occupation: ["Self Employed"] },
+        formFields: ["Proprietor Name", "Business Type", "Required Loan Amount"],
+        applyLink: "https://www.mudra.org.in/"
+    },
+    {
+        id: "kisan-mandhan",
+        title: "PM Kisan Maan-Dhan Yojana",
+        desc: "Old age pension for small and marginal farmers.",
+        fullDesc: "Provides a guaranteed monthly pension of Rs. 3000 to all small and marginal farmers after the age of 60 years.",
+        state: "All",
+        docs: ["Aadhar Card", "PM-KISAN ID", "Bank Passbook"],
+        eligibility: { occupation: ["Farmer"], ageMin: 18, ageMax: 40 },
+        formFields: ["Farmer Name", "Land Holding", "PM-KISAN ID", "Aadhar No"],
+        applyLink: "https://pmkmy.gov.in/"
+    },
+    {
+        id: "bhavantar",
+        title: "Bhavantar Bhugtan Yojana",
+        desc: "Price deficit financing scheme for farmers.",
+        fullDesc: "Aimed at ensuring that farmers receive the minimum support price (MSP) for their pulses and oilseeds crops.",
+        state: "Madhya Pradesh",
+        docs: ["Aadhar Card", "Land Records (Khasra)"],
+        eligibility: { occupation: ["Farmer"] },
+        formFields: ["Farmer Name", "Crop Cultivated", "Total Yield", "Bank Acc No"],
+        applyLink: "http://mpeuparjan.nic.in/"
+    },
+    {
+        id: "kalia-scheme",
+        title: "KALIA Scheme",
+        desc: "Krushak Assistance for Livelihood and Income Augmentation.",
+        fullDesc: "Financial assistance to cultivators and landless agricultural laborers in Odisha.",
+        state: "Odisha",
+        docs: ["Aadhar Card", "Residence Certificate", "Land Document"],
+        eligibility: { occupation: ["Farmer", "Agricultural Laborer"] },
+        formFields: ["Applicant Name", "Category", "Village Name"],
+        applyLink: "https://kalia.odisha.gov.in/"
+    },
+    {
+        id: "rythu-bandhu",
+        title: "Rythu Bandhu Scheme",
+        desc: "Agriculture Investment Support Scheme.",
+        fullDesc: "Provides investment support agriculture and horticulture crops to farmers in Telangana at Rs 5000 per acre per season.",
+        state: "Telangana",
+        docs: ["Aadhar Card", "Pattadar Passbook"],
+        eligibility: { occupation: ["Farmer"] },
+        formFields: ["Farmer Name", "Total Acres", "Bank Account Details"],
+        applyLink: "http://rythubandhu.telangana.gov.in/"
+    },
+    {
+        id: "pm-daksh",
+        title: "PM DAKSH Yojana",
+        desc: "Skill development training for marginalized groups.",
+        fullDesc: "National Action Plan for Skill Development of Scheduled Castes, Backward Classes, and Safai Karamcharis.",
+        state: "All",
+        docs: ["Aadhar Card", "Caste Certificate", "Education Proof"],
+        eligibility: { category: ["SC", "OBC", "Safai Karamchari"] },
+        formFields: ["Candidate Name", "Education Level", "Preferred Skill Course", "Caste Category"],
+        applyLink: "https://pmdaksh.dosje.gov.in/"
     }
 ];

@@ -42,6 +42,11 @@ export const SKILLS = [
     { id: "game-dev", title: "Game Development with Unity", desc: "Create 2D and 3D games.", category: "Tech", provider: "Swayam", duration: "12 Weeks", isCert: true, icon: "https://via.placeholder.com/80/222C37/ffffff?text=Game" },
     { id: "react-js", title: "ReactJS Frontend Mastery", desc: "Build modern web interfaces with React.", category: "Tech", provider: "Skill India", duration: "8 Weeks", isCert: true, icon: "https://via.placeholder.com/80/61DAFB/000000?text=Re" },
     { id: "network-admin", title: "IT & Network Administration", desc: "Manage enterprise IT networks.", category: "Tech", provider: "Cisco Networking Academy", duration: "4 Months", isCert: true, icon: "https://via.placeholder.com/80/049FD9/ffffff?text=Net" },
+    { id: "java-spring", title: "Java Full Stack & Spring Boot", desc: "Enterprise application development.", category: "Tech", provider: "Nassim/NPTEL", duration: "12 Weeks", isCert: true, icon: "https://via.placeholder.com/80/E51F24/ffffff?text=Java" },
+    { id: "sql-dbms", title: "Database Architecture (SQL)", desc: "Design and optimize databases.", category: "Tech", provider: "Oracle Academy", duration: "6 Weeks", isCert: true, icon: "https://via.placeholder.com/80/4479A1/ffffff?text=SQL" },
+    { id: "ai-prompting", title: "Generative AI Prompt Engineering", desc: "Master ChatGPT, Midjourney, and LLMs.", category: "Tech", provider: "Google AI", duration: "4 Weeks", isCert: true, icon: "https://via.placeholder.com/80/10A37F/ffffff?text=GPT" },
+    { id: "ar-vr-dev", title: "AR/VR Metaverse Development", desc: "Build immersive realities using Unreal.", category: "Tech", provider: "Skill India", duration: "16 Weeks", isCert: true, icon: "https://via.placeholder.com/80/8A2BE2/ffffff?text=VR" },
+    { id: "cloud-azure", title: "Microsoft Azure Architect", desc: "Advanced cloud infrastructure design.", category: "Tech", provider: "Microsoft Learn", duration: "10 Weeks", isCert: true, icon: "https://via.placeholder.com/80/008ad7/ffffff?text=Az" },
 
     // --- NON-TECH / VOCATIONAL COURSES ---
     { 
@@ -79,6 +84,11 @@ export const SKILLS = [
     { id: "auto-mechanic", title: "Automotive Service Technician", desc: "Two and four-wheeler repair.", category: "Non-Tech", provider: "ASDC/PMKVY", duration: "6 Months", isCert: true, icon: "https://via.placeholder.com/80/A9A9A9/000000?text=Auto" },
     { id: "baking", title: "Commercial Baking & Pastry", desc: "Start a bakery business.", category: "Non-Tech", provider: "Skill India", duration: "2 Months", isCert: true, icon: "https://via.placeholder.com/80/F5DEB3/000000?text=Bake" },
     { id: "child-care", title: "Early Childhood Care", desc: "Preschool management and child psychology.", category: "Non-Tech", provider: "IGNOU/Swayam", duration: "6 Months", isCert: true, icon: "https://via.placeholder.com/80/FFC0CB/000000?text=Child" },
+    { id: "digital-photo", title: "Commercial Photography & Videography", desc: "Studio management and wedding shoots.", category: "Non-Tech", provider: "PMKVY", duration: "4 Months", isCert: true, icon: "https://via.placeholder.com/80/2F4F4F/ffffff?text=Cam" },
+    { id: "event-mgmt", title: "Event Management & PR", desc: "Organize corporate and private events.", category: "Non-Tech", provider: "Skill India", duration: "3 Months", isCert: true, icon: "https://via.placeholder.com/80/FF4500/ffffff?text=Event" },
+    { id: "ac-repair", title: "AC & Refrigeration Technician", desc: "Install and repair cooling systems.", category: "Non-Tech", provider: "PMKVY", duration: "6 Months", isCert: true, icon: "https://via.placeholder.com/80/87CEEB/000000?text=HVAC" },
+    { id: "yoga-trainer", title: "Certified Yoga Instructor", desc: "Teach wellness and physical health.", category: "Non-Tech", provider: "AYUSH/PMKVY", duration: "6 Months", isCert: true, icon: "https://via.placeholder.com/80/556B2F/ffffff?text=Yoga" },
+    { id: "jewellery", title: "Jewellery Design & Making", desc: "CAD design and traditional crafting.", category: "Non-Tech", provider: "Skill India", duration: "8 Months", isCert: true, icon: "https://via.placeholder.com/80/FFD700/000000?text=Gold" },
 
     // --- FARMER / AGRICULTURE COURSES ---
     { 
@@ -115,5 +125,11 @@ export const SKILLS = [
     { id: "fisheries", title: "Aquaculture & Fisheries", desc: "Pond management and fish farming.", category: "Farmer", provider: "Skill India", duration: "8 Weeks", isCert: true, icon: "https://via.placeholder.com/80/20B2AA/ffffff?text=Fish" },
     { id: "spice-farming", title: "Commercial Spice Farming", desc: "Cultivation of high-value Indian spices.", category: "Farmer", provider: "Spices Board", duration: "6 Weeks", isCert: true, icon: "https://via.placeholder.com/80/CD5C5C/ffffff?text=Spice" },
     { id: "floriculture", title: "Commercial Floriculture", desc: "Growing flowers for domestic and export markets.", category: "Farmer", provider: "ICAR", duration: "6 Weeks", isCert: true, icon: "https://via.placeholder.com/80/FF1493/ffffff?text=Flori" },
-    { id: "soil-health", title: "Soil Testing & Health Management", desc: "Analyze soil for better crop yield.", category: "Farmer", provider: "NPTEL", duration: "4 Weeks", isCert: true, icon: "https://via.placeholder.com/80/A0522D/ffffff?text=Soil" }
+    { id: "soil-health", title: "Soil Testing & Health Management", desc: "Analyze soil for better crop yield.", category: "Farmer", provider: "NPTEL", duration: "4 Weeks", isCert: true, icon: "https://via.placeholder.com/80/A0522D/ffffff?text=Soil" },
+    { id: "farm-drone", title: "Drone Piloting for Agriculture", desc: "Spray pesticides and monitor crops via drones.", category: "Farmer", provider: "DGCA/Skill India", duration: "3 Weeks", isCert: true, icon: "https://via.placeholder.com/80/808080/ffffff?text=UAV" },
+    { id: "hydroponics", title: "Hydroponics Design & Setup", desc: "Grow crops without soil indoors.", category: "Farmer", provider: "ICAR", duration: "6 Weeks", isCert: true, icon: "https://via.placeholder.com/80/00FA9A/000000?text=Hydro" },
+    { id: "food-packaging", title: "Agro-Food Packaging", desc: "Pack, brand, and extend shelf-life of produce.", category: "Farmer", provider: "MSME/PMKVY", duration: "8 Weeks", isCert: true, icon: "https://via.placeholder.com/80/CD853F/ffffff?text=Pack" },
+    { id: "goat-farming", title: "Commercial Goat Rearing", desc: "Meat, milk, and breeding business.", category: "Farmer", provider: "Skill India", duration: "4 Weeks", isCert: true, icon: "https://via.placeholder.com/80/8B4513/ffffff?text=Goat" },
+    { id: "bamboo-craft", title: "Bamboo Cultivation & Crafting", desc: "Sustainable building and crafts.", category: "Farmer", provider: "Forest Dept", duration: "6 Weeks", isCert: true, icon: "https://via.placeholder.com/80/228B22/ffffff?text=Bam" },
+    { id: "solar-pump", title: "Solar Pump Installation & Repair", desc: "Maintain renewable irrigation systems.", category: "Farmer", provider: "PMKVY", duration: "8 Weeks", isCert: true, icon: "https://via.placeholder.com/80/FFD700/000000?text=Sun" }
 ];

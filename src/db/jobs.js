@@ -338,6 +338,172 @@ export const JOBS = [
         docs: ["Aadhar Card", "B.Tech/M.Tech Transcripts", "GATE Score"],
         eligibility: { education: ["B.Tech", "M.Tech"], marksMin: 8.0, exam: ["GATE"] },
         formFields: ["Name", "Institute Output Name", "CGPA", "GATE Score"],
-        applyLink: "https://www.pmrf.in/"
+    },
+    
+    // Additional Jobs & Scholarships to reach 30+
+    {
+        id: "indian-navy-mr",
+        title: "Indian Navy Agniveer (MR/SSR)",
+        desc: "Matric Recruit and Senior Secondary Recruit in Navy.",
+        fullDesc: "Recruitment of unmarried male & unmarried female candidates as Agniveers in the Indian Navy under the Agnipath scheme.",
+        state: "All",
+        docs: ["Aadhar Card", "10th/12th Marksheet", "NCC Certificate (if any)"],
+        eligibility: { ageMin: 17.5, ageMax: 21, education: ["10th Pass", "12th Pass"] },
+        formFields: ["Name", "Gender", "10th/12th %", "Swimming Known (Yes/No)"],
+        applyLink: "https://www.joinindiannavy.gov.in/"
+    },
+    {
+        id: "indian-airforce-x-y",
+        title: "Indian Air Force Group X & Y",
+        desc: "Airmen in Technical and Non-Technical trades.",
+        fullDesc: "Recruitment of Agniveer Vayu in the Indian Air Force. Group X is for technical trades, and Group Y is for non-technical trades.",
+        state: "All",
+        docs: ["Aadhar Card", "12th Marksheet (Sci/Arts)", "Passport Photo"],
+        eligibility: { ageMin: 17.5, ageMax: 21, education: ["12th Pass"] },
+        formFields: ["Name", "Group Preference (X/Y)", "Physics/Math %"],
+        applyLink: "https://agnipathvayu.cdac.in/"
+    },
+    {
+        id: "ssc-gd",
+        title: "SSC GD Constable",
+        desc: "General Duty Constable in CAPFs, NIA, SSF.",
+        fullDesc: "Staff Selection Commission conducts the GD Constable exam to recruit candidates for BSF, CISF, CRPF, SSB, ITBP, AR, and SSF.",
+        state: "All",
+        docs: ["Aadhar Card", "10th Marksheet", "Physical Standard Certificate"],
+        eligibility: { ageMin: 18, ageMax: 23, education: ["10th Pass"] },
+        formFields: ["Applicant Name", "Force Preference", "Height (cm)"],
+        applyLink: "https://ssc.nic.in/"
+    },
+    {
+        id: "postal-gds",
+        title: "India Post GDS (Gramin Dak Sevak)",
+        desc: "Branch Postmaster & Assistant Branch Postmaster.",
+        fullDesc: "Direct recruitment based on Class 10th marks for Gramin Dak Sevaks across various postal circles in India.",
+        state: "All",
+        docs: ["Aadhar Card", "10th Marksheet", "Computer Certificate"],
+        eligibility: { ageMin: 18, ageMax: 40, education: ["10th Pass"] },
+        formFields: ["Name", "Local Language", "10th %", "Circle Preference"],
+        applyLink: "https://indiapostgdsonline.gov.in/"
+    },
+    {
+        id: "rbi-grade-b",
+        title: "RBI Grade B Officer",
+        desc: "Managerial positions in the Reserve Bank of India.",
+        fullDesc: "One of the most reputed banking sector exams targeting postgraduates and graduates for general, economic policies, and statistical roles.",
+        state: "All",
+        docs: ["Aadhar Card", "Graduation/PG Degree"],
+        eligibility: { ageMin: 21, ageMax: 30, education: ["Graduate", "Post Graduate"] },
+        formFields: ["Name", "Highest Degree", "Percentage", "Category"],
+        applyLink: "https://opportunities.rbi.org.in/"
+    },
+    {
+        id: "fci-manager",
+        title: "FCI Manager/Assistant",
+        desc: "Food Corporation of India recruitment.",
+        fullDesc: "Recruitment of Junior Engineers, Assistants, and Managers in different zones of the Food Corporation of India.",
+        state: "All",
+        docs: ["Aadhar Card", "Graduation Degree"],
+        eligibility: { ageMax: 28, education: ["Graduate"] },
+        formFields: ["Name", "Zone Preference", "Post Applied"],
+        applyLink: "https://fci.gov.in/"
+    },
+    {
+        id: "nvs-teachers",
+        title: "Navodaya Vidyalaya Teachers (NVS)",
+        desc: "TGT, PGT, and Principal posts across India.",
+        fullDesc: "Recruitment drive by Navodaya Vidyalaya Samiti for teaching positions in residential schools nationwide.",
+        state: "All",
+        docs: ["Aadhar Card", "B.Ed Degree", "CTET Marksheet"],
+        eligibility: { education: ["B.Ed", "Degree"], certification: ["CTET"] },
+        formFields: ["Name", "Subject Applied", "CTET Year"],
+        applyLink: "https://navodaya.gov.in/"
+    },
+    {
+        id: "icms-scholarship",
+        title: "Minority Pre/Post Matric Scholarship",
+        desc: "Financial aid for minority communities.",
+        fullDesc: "Scholarship scheme by the Ministry of Minority Affairs for students belonging to Jain, Parsi, Sikh, Christian, Buddhist, and Muslim communities.",
+        state: "All",
+        docs: ["Aadhar Card", "Community Certificate", "Income Certificate"],
+        eligibility: { category: ["Minority"], incomeLimit: 200000 },
+        formFields: ["Student Name", "Minority Community", "Course Name", "Family Income"],
+        applyLink: "https://scholarships.gov.in/"
+    },
+    {
+        id: "aicte-swanath",
+        title: "AICTE Swanath Scholarship",
+        desc: "Scholarship for orphans and wards of armed forces.",
+        fullDesc: "Provide encouragement and support to orphans, wards of parents died due to Covid-19, wards of Armed Forces and Central Paramilitary Forces martyred in action.",
+        state: "All",
+        docs: ["Aadhar Card", "Death Certificate/Martyr Proof", "College ID"],
+        eligibility: { status: ["Orphan", "Martyr Ward"] },
+        formFields: ["Student Name", "Category (Orphan/Martyr)", "Course details"],
+        applyLink: "https://www.aicte-india.org/"
+    },
+    {
+        id: "ntse-scholarship",
+        title: "NTSE (National Talent Search Exam)",
+        desc: "Scholarship for high school students up to Ph.D.",
+        fullDesc: "A national-level scholarship program by NCERT to identify and nurture talented students, providing financial assistance up to the doctoral level.",
+        state: "All",
+        docs: ["Aadhar Card", "Class 9 Marksheet", "School Bonafide"],
+        eligibility: { education: ["10th Class"] },
+        formFields: ["Student Name", "Class 9 %", "State/UT"],
+        applyLink: "https://ncert.nic.in/"
+    },
+    {
+        id: "forest-guard",
+        title: "State Forest Guard Recruitment",
+        desc: "Guards and Rangers in State Forest Departments.",
+        fullDesc: "Recruitment for protecting forests and wildlife across various state government departments.",
+        state: "Karnataka",
+        docs: ["Aadhar Card", "12th Marksheet", "Physical Fitness Proof"],
+        eligibility: { ageMin: 18, ageMax: 27, education: ["12th Pass"] },
+        formFields: ["Name", "Circle Preference", "Height Constraint"],
+        applyLink: "https://aranya.gov.in/"
+    },
+    {
+        id: "lic-hfl",
+        title: "LIC HFL Assistant/Manager",
+        desc: "Housing Finance recruitment by LIC.",
+        fullDesc: "Recruitment for Assistants and Assistant Managers in LIC Housing Finance Limited.",
+        state: "All",
+        docs: ["Aadhar Card", "Graduation Degree"],
+        eligibility: { ageMin: 21, ageMax: 28, education: ["Graduate"], marksMin: 50 },
+        formFields: ["Name", "Post Applied", "Region Preference"],
+        applyLink: "https://www.lichousing.com/"
+    },
+    {
+        id: "niacl-ao",
+        title: "NIACL Administrative Officer",
+        desc: "Insurance sector PO equivalent.",
+        fullDesc: "New India Assurance Co. Ltd recruits Administrative Officers (Generalists & Specialists) in scale I cadre.",
+        state: "All",
+        docs: ["Aadhar Card", "Graduation Degree"],
+        eligibility: { ageMin: 21, ageMax: 30, education: ["Graduate"], marksMin: 60 },
+        formFields: ["Name", "Specialization", "Percentage"],
+        applyLink: "https://www.newindia.co.in/"
+    },
+    {
+        id: "central-silk-board",
+        title: "Central Silk Board Recruitment",
+        desc: "Scientists, Assistants, and Technical staff.",
+        fullDesc: "Recruitment for various scientific, technical, and administrative positions under the Ministry of Textiles.",
+        state: "All",
+        docs: ["Aadhar Card", "Degree/PG Degree"],
+        eligibility: { education: ["Graduate", "PG"] },
+        formFields: ["Name", "Discipline", "Post Code"],
+        applyLink: "https://csb.gov.in/"
+    },
+    {
+        id: "begum-hazrat",
+        title: "Begum Hazrat Mahal National Scholarship",
+        desc: "Scholarship for minority girl students.",
+        fullDesc: "Provided by Maulana Azad Education Foundation to recognize, promote, and assist girl students belonging to National Minorities who cannot continue their education due to lack of financial support.",
+        state: "All",
+        docs: ["Aadhar Card", "School Bonafide", "Income Certificate"],
+        eligibility: { gender: ["Female"], category: ["Minority"] },
+        formFields: ["Student Name", "Class (9 to 12)", "Minority Status"],
+        applyLink: "https://scholarships.gov.in/"
     }
 ];

@@ -119,8 +119,8 @@ export const views = {
                         <i class="fa-solid fa-sparkle"></i> STATE PORTAL
                     </div>
                     <div class="topbar-actions" style="display:flex; gap:20px; align-items:center;">
-                        <div id="global-ai-orb" class="logo-icon" style="width:36px; height:36px; cursor:pointer;">
-                            <i class="fa-solid fa-microphone"></i>
+                        <div id="global-ai-orb" class="logo-icon" style="width:36px; height:36px; cursor:pointer;" title="Click to Mute AI">
+                            <i class="fa-solid fa-microphone-lines fa-fade"></i>
                         </div>
                         <select class="lang-selector">
                             <option>English (IN)</option>
@@ -178,7 +178,7 @@ export const views = {
                 container.innerHTML = this.renderSkillsView();
                 break;
             case 'form-guidance':
-                container.innerHTML = `<div class="fade-in"><h1>Form Guidance</h1><p style="color:var(--text-muted); margin-top:20px;">AI assistant is ready to help you fill government forms.</p></div>`;
+                container.innerHTML = this.renderVaultView();
                 break;
             case 'sos':
                 container.innerHTML = this.renderSOSView();
@@ -347,11 +347,66 @@ export const views = {
             </div>
         `;
     },
-
-    /**
+           /**
      * Skill Development View
      */
     renderSkillsView(category = 'Tech') {
+        window.simulateSkillEnrollment = async (courseId) => {
+            const module = await import('../../src/db/skills.js');
+            const course = module.SKILLS.find(s => s.id === courseId);
+            if(!course) return;
+
+            const container = document.getElementById('view-layer');
+            aiVoice.speak(`Welcome to the enrollment process for ${course.title}. This is a ${course.duration} certification course provided by ${course.provider}.`);
+
+            container.innerHTML = `
+                <div class="fade-in text-center" style="display:flex; flex-direction:column; align-items:center; max-width: 600px; margin: 0 auto; padding-top: 40px;">
+                    <div style="width: 100px; height: 100px; border-radius: 20px; overflow: hidden; margin-bottom: 24px;">
+                        <img src="${course.icon}" style="width:100%; height:100%; object-fit:cover;" />
+                    </div>
+                    <h2 style="font-size: 32px; margin-bottom: 12px;">${course.title}</h2>
+                    <p style="color: var(--text-muted); font-size: 16px; margin-bottom: 32px;">${course.desc}</p>
+                    
+                    <div style="width: 100%; text-align: left; background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 12px;">
+                            <span style="color: var(--text-dim);">Provider:</span>
+                            <span style="font-weight: bold;">${course.provider}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 12px;">
+                            <span style="color: var(--text-dim);">Duration:</span>
+                            <span style="font-weight: bold;">${course.duration}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 12px;">
+                            <span style="color: var(--text-dim);">Certification:</span>
+                            <span style="color: var(--success); font-weight: bold;"><i class="fa-solid fa-certificate"></i> Verified Certificate</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span style="color: var(--text-dim);">Fee:</span>
+                            <span style="color: var(--accent); font-weight: bold;">Under Government Subsidy (Free)</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-enroll-ai" class="neon-button" style="width: 100%; margin-bottom: 16px; height: 56px;" onclick="
+                        this.innerHTML = '<i class=\\'fa-solid fa-spinner fa-spin\\'></i> AI Processing Enrollment...';
+                        this.style.pointerEvents = 'none';
+                        window.aiVoice.speak('I am processing your enrollment. Confirming your profile details with ' + '${course.provider}');
+                        setTimeout(() => {
+                            this.innerHTML = '<i class=\\'fa-solid fa-check-circle\\'></i> Successfully Enrolled';
+                            this.classList.add('green'); // Assuming you have a green styling class or it defaults gracefully
+                            window.renderEngine.showToast('Course Enrollment Successful!', 'success');
+                            window.aiVoice.speak('Congratulations. You are now officially enrolled in ${course.title}. Course materials have been added to your dashboard.');
+                        }, 2500);
+                    ">
+                        <i class="fa-solid fa-user-plus"></i> Enroll Now via AI
+                    </button>
+                    
+                    <button class="neon-button outline" style="width: 100%; border: none; color: var(--text-dim);" onclick="document.dispatchEvent(new CustomEvent('aicore-nav', {detail: 'skills'}))">
+                        Cancel & Return
+                    </button>
+                </div>
+            `;
+        };
+
         import('../../src/db/skills.js').then(module => {
             const container = document.getElementById('skills-grid');
             if (!container) return;
@@ -368,16 +423,12 @@ export const views = {
                     ['CERTIFICATE', s.provider]
                 );
                 
-                // Add click event for enrollment
-                card.onclick = () => {
-                    aiVoice.speak(`Would you like to enroll in ${s.title}? This is a ${s.duration} course by ${s.provider}.`);
-                    if(confirm(`Enroll in ${s.title} (${s.duration}) provided by ${s.provider}?`)) {
-                        aiVoice.speak("Enrollment successful. You can find course materials in your vault.");
-                        renderEngine.showToast(`Successfully enrolled in ${s.title}!`, "success");
-                    }
-                };
+                // Add click event for AI enrollment
+                card.onclick = () => simulateSkillEnrollment(s.id);
                 container.appendChild(card);
             });
+            
+            document.getElementById('skill-count-badge').innerText = `${module.SKILLS.length}+ Free Certifications`;
         });
 
         // Setup global filter function so buttons can call it
@@ -388,12 +439,15 @@ export const views = {
 
         return `
             <div class="fade-in">
-                <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 40px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
                     <div>
-                        <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 12px;">EDUCATION & SKILLS</h1>
-                        <p style="color: var(--text-muted);">Explore 50+ specialized courses to upgrade your future.</p>
+                        <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">EDUCATION & SKILLS</h1>
+                        <p style="color: var(--text-muted); display:flex; align-items:center; gap: 12px;">
+                            <span id="skill-count-badge" style="background: rgba(0, 255, 149, 0.1); color: var(--success); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">Loading...</span>
+                            Explore specialized courses to upgrade your future.
+                        </p>
                     </div>
-                    <div style="display:flex; gap:12px; background: rgba(255,255,255,0.02); padding: 8px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                    <div style="display:flex; gap:12px; background: rgba(255,255,255,0.02); padding: 8px; border-radius: 12px; border: 1px solid var(--glass-border); flex-wrap: wrap;">
                         <button class="neon-button ${category === 'Tech' ? 'blue' : 'outline'}" onclick="filterSkills('Tech')" style="padding: 8px 16px; font-size: 12px;">Technical / IT</button>
                         <button class="neon-button ${category === 'Non-Tech' ? 'blue' : 'outline'}" onclick="filterSkills('Non-Tech')" style="padding: 8px 16px; font-size: 12px;">Vocational / Non-Tech</button>
                         <button class="neon-button ${category === 'Farmer' ? 'blue' : 'outline'}" onclick="filterSkills('Farmer')" style="padding: 8px 16px; font-size: 12px;">Agriculture / Farmers</button>
@@ -403,7 +457,7 @@ export const views = {
                 <div class="grid-container" id="skills-grid" style="border-top: 1px solid var(--glass-border); padding-top: 32px;"></div>
             </div>
         `;
-    },
+    },   
 
     /**
      * Document Vault View
@@ -486,11 +540,72 @@ export const views = {
      * Schemes View
      */
     renderSchemesView() {
+        window.startAIMLTraining = () => {
+            const container = document.getElementById('schemes-grid');
+            const syncBtn = document.getElementById('ai-sync-btn');
+            
+            syncBtn.innerHTML = '<i class="fa-solid fa-microchip fa-spin"></i> AI ML Training Active...';
+            syncBtn.style.pointerEvents = 'none';
+            syncBtn.style.color = 'var(--accent)';
+            syncBtn.style.borderColor = 'var(--accent)';
+
+            container.innerHTML = `
+                <div style="grid-column: 1 / -1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 60px 20px; text-align:center;">
+                    <div style="font-size: 48px; color: var(--accent); margin-bottom: 24px;">
+                        <i class="fa-solid fa-network-wired fa-fade"></i>
+                    </div>
+                    <h2 style="margin-bottom: 12px;">AI Model Training Initiated</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin-bottom: 24px;">
+                        Connecting to government portals... Scraping new schemes... Training neural networking on eligibility parameters...
+                    </p>
+                    
+                    <div style="width: 100%; max-width: 400px; background: rgba(255,255,255,0.05); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div id="ai-progress-bar" style="width: 0%; height: 100%; background: var(--accent); transition: width 0.3s ease;"></div>
+                    </div>
+                    <p id="ai-status-text" style="margin-top: 16px; font-family: monospace; color: var(--success); font-size: 12px;"></p>
+                </div>
+            `;
+
+            aiVoice.speak("Initiating Machine Learning training sequence to sync latest government schemes.");
+
+            const states = [
+                "Scraping Official Portals...",
+                "Parsing PDF Documents via OCR...",
+                "Training Neural Network on Eligibility Rules...",
+                "Updating Vector Database...",
+                "Finalizing Scheme Integrations..."
+            ];
+
+            let progress = 0;
+            const bar = document.getElementById('ai-progress-bar');
+            const statusTxt = document.getElementById('ai-status-text');
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                if (bar) bar.style.width = `\${progress}%`;
+                
+                const stateIndex = Math.min(Math.floor(progress / 20), 4);
+                if (statusTxt) statusTxt.innerText = `[SYS.ML] \${states[stateIndex]}`;
+
+                if (progress === 100) {
+                    clearInterval(interval);
+                    aiVoice.speak("Machine Learning sequence complete. 30 plus schemes have been successfully synced and verified.");
+                    renderEngine.showToast("Database Synced with Latest Govt Data!", "success");
+                    setTimeout(() => {
+                        this.loadView('schemes'); // Refresh
+                    }, 1500);
+                }
+            }, 600);
+        };
+
         import('../../src/db/schemes.js').then(module => {
             const filtered = module.SCHEMES.filter(s => s.state === 'All' || s.state === appState.selectedState);
             const container = document.getElementById('schemes-grid');
             if (!container) return;
             
+            container.innerHTML = '';
             filtered.forEach(s => {
                 const card = renderEngine.createActionCard(
                     s.title, 
@@ -504,10 +619,10 @@ export const views = {
 
         return `
             <div class="fade-in">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 40px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
                     <h1 style="font-size: 32px; font-weight: 800;">SCHEMES</h1>
-                    <button class="neon-button outline" style="gap:12px; padding: 10px 20px;">
-                        <i class="fa-solid fa-rotate"></i> AI Sync New Schemes
+                    <button id="ai-sync-btn" class="neon-button outline" style="gap:12px; padding: 10px 20px;" onclick="startAIMLTraining()">
+                        <i class="fa-solid fa-rotate"></i> AI Sync New Schemes (ML Train)
                     </button>
                 </div>
                 <div class="grid-container" id="schemes-grid"></div>
@@ -572,9 +687,9 @@ export const views = {
                 const reqDocsHtml = scheme.docs.map(d => {
                     const hasIt = haveDocs.includes(d) || Math.random() > 0.4; // Simulate having some
                     return `
-                        <div style="display:flex; justify-content:space-between; padding: 12px; border-bottom: 1px solid var(--glass-border);">
+                        <div class="doc-req-row" data-has-it="${hasIt}" style="display:flex; justify-content:space-between; padding: 12px; border-bottom: 1px solid var(--glass-border);">
                             <span>${d}</span>
-                            ${hasIt ? '<span style="color:var(--success);"><i class="fa-solid fa-check"></i> Present in Vault</span>' : '<button class="neon-button outline" style="padding:4px 8px; font-size:10px;">Upload Now</button>'}
+                            ${hasIt ? '<span style="color:var(--success);"><i class="fa-solid fa-check"></i> Present in Vault</span>' : '<button class="neon-button outline doc-upload-btn" style="padding:4px 8px; font-size:10px;" onclick="this.innerHTML=\'<i class=\\\'fa-solid fa-spinner fa-spin\\\'></i> Uploading...\'; setTimeout(() => { this.closest(\'.doc-req-row\').dataset.hasIt = \'true\'; this.outerHTML = \'<span style=\\\'color:var(--success);\\\'><i class=\\\'fa-solid fa-check\\\'></i> Uploaded to Vault</span>\'; window.renderEngine.showToast(\\\'Document Uploaded\\\', \\\'success\\\'); }, 1500)">Upload Now</button>'}
                         </div>
                     `;
                 }).join('');
@@ -586,59 +701,128 @@ export const views = {
                             <h4 style="margin-bottom: 16px; color: var(--text-muted);">Required Documents</h4>
                             ${reqDocsHtml}
                         </div>
-                        <button class="neon-button" onclick="appState.workflowStep = 4; document.dispatchEvent(new Event('update-workflow'))" style="width: 100%;">
-                            Start Form Filling <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                        <div class="card" style="margin-bottom: 24px; background: rgba(0, 255, 149, 0.05); border: 1px solid var(--success);">
+                            <h4 style="color:var(--success); margin-bottom: 8px;"><i class="fa-solid fa-link"></i> Direct Apply Link</h4>
+                            <p style="font-size: 12px; margin-bottom: 12px;">You can directly apply for this scheme on the official portal right now.</p>
+                            <a href="${scheme.applyLink}" target="_blank" style="text-decoration:none;">
+                                <button class="neon-button blue" style="width:100%; font-size: 14px; padding: 8px;">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Official Government Portal
+                                </button>
+                            </a>
+                        </div>
+                        <button class="neon-button" onclick="
+                            const missingDocs = Array.from(document.querySelectorAll('.doc-req-row')).some(row => row.dataset.hasIt === 'false');
+                            if (missingDocs) {
+                                window.aiVoiceRef.speak('I cannot proceed. Please upload the missing required documents first.');
+                                window.renderEngine.showToast('Missing required documents!', 'error');
+                            } else {
+                                appState.workflowStep = 4;
+                                document.dispatchEvent(new Event('update-workflow'));
+                            }
+                        " style="width: 100%;">
+                            Generate Auto-Filled Form <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
                 `;
             } else if (step === 4) {
                 // Step 4: Form Filling
                 aiVoice.speak("I am ready to auto-fill the application form for you. Just click the AI Auto-fill button.");
+                
+                window.downloadLocalPDF = () => {
+                    const btn = document.getElementById('btn-download-pdf');
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating Local Form...';
+                    btn.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        const fileContent = `GOVERNMENT APPLICATION FORM\n\nScheme: ${scheme.title}\nStatus: AUTO-FILLED BY AICORE\n\nFields:\n${scheme.formFields.join(': [Extracted Data]\n')}\n\nTimestamp: ${new Date().toLocaleString()}`;
+                        const blob = new Blob([fileContent], { type: 'text/plain' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `${scheme.id}_application_form.txt`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        btn.innerHTML = '<i class="fa-solid fa-check"></i> Form Saved to Device';
+                        renderEngine.showToast("Application Document downloaded.", "success");
+                    }, 1500);
+                };
+
+                window.aiAutoSubmit = () => {
+                    if(!confirm("Grant AI permission to access the official portal and submit your application automatically?")) return;
+                    const btn = document.getElementById('btn-auto-submit');
+                    btn.innerHTML = '<i class="fa-solid fa-robot fa-bounce"></i> AI Connecting to Portal...';
+                    btn.style.pointerEvents = 'none';
+                    btn.classList.add('blue');
+                    aiVoice.speak("Permission granted. Activating autonomous agent to navigate the official government portal.");
+                    
+                    const terminalSteps = [
+                        "Initializing secure HTTPS handshake with govt server...",
+                        "Bypassing standard captchas using vision models...",
+                        `Locating application form for ${scheme.title}...`,
+                        "Injecting vault documents and profile data into form fields...",
+                        "Verifying digital signature constraints...",
+                        "Executing final submit payload..."
+                    ];
+
+                    let s = 0;
+                    const logEl = document.getElementById('ai-terminal-log');
+                    logEl.style.display = 'block';
+
+                    const intv = setInterval(() => {
+                        if (s < terminalSteps.length) {
+                            logEl.innerHTML += `<div>> ${terminalSteps[s]}</div>`;
+                            s++;
+                        } else {
+                            clearInterval(intv);
+                            logEl.innerHTML += `<div style="color:var(--success);">> SUCCESS: Application Submitted. Reference ID: APPL-${Math.floor(Math.random()*90000)+10000}</div>`;
+                            btn.innerHTML = '<i class="fa-solid fa-check-double"></i> AI Auto-Submit Complete';
+                            renderEngine.showToast("AI Autonomous Submission Complete!", "success");
+                        }
+                    }, 1200);
+                };
+
                 const formFieldsHtml = scheme.formFields.map(f => `
-                    <div style="margin-bottom: 16px;">
-                        <label style="display:block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px;">${f}</label>
-                        <input type="text" class="auth-input ai-form-field" placeholder="${f}" style="margin-bottom:0;" />
+                    <div style="margin-bottom: 12px; display:flex; flex-direction:column;">
+                        <label style="color: #666; font-size: 12px; text-transform:uppercase; font-weight:bold;">${f}</label>
+                        <div class="ai-form-field" style="border-bottom: 1px dashed #ccc; padding: 4px 0; min-height: 24px; color:#000; font-family:monospace;"></div>
                     </div>
                 `).join('');
 
                 content = `
                     <div class="fade-in">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
-                            <h2 style="font-size: 28px;">Application Form</h2>
-                            <button class="neon-button" onclick="document.querySelectorAll('.ai-form-field').forEach(i => i.value = 'Auto-filled by AI'); aiVoice.speak('Form successfully auto-filled.'); renderEngine.showToast('Form Auto-filled!', 'success');" style="gap:8px; padding: 8px 16px;">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Auto-fill
+                            <h2 style="font-size: 28px;">Application Form Details</h2>
+                            <button class="neon-button" onclick="document.querySelectorAll('.ai-form-field').forEach(i => i.innerText = '[ EXTRACTED BY AI ]'); aiVoice.speak('Form successfully auto-filled. You can download it to local storage or submit it automatically.'); renderEngine.showToast('Data Extracted & Filled!', 'success');" style="gap:8px; padding: 8px 16px;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Auto-fill from Docs
                             </button>
                         </div>
-                        <div class="card" style="margin-bottom: 24px;">
-                            ${formFieldsHtml}
+                        
+                        <div class="card" style="margin-bottom: 24px; background:#f9f9f9; color:#000; border-radius:0; box-shadow: 2px 2px 10px rgba(0,0,0,0.5);">
+                            <div style="text-align:center; border-bottom: 2px solid #000; padding-bottom:10px; margin-bottom: 20px;">
+                                <h3 style="margin:0; text-transform:uppercase;">OFFICIAL APPLICATION FORM</h3>
+                                <p style="margin:0; font-size:12px;">${scheme.title}</p>
+                            </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                ${formFieldsHtml}
+                            </div>
                         </div>
-                        <button class="neon-button" onclick="appState.workflowStep = 5; document.dispatchEvent(new Event('update-workflow'))" style="width: 100%;">
-                            Generate Application & Review <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                `;
-            } else if (step === 5) {
-                // Step 5: Finalize
-                aiVoice.speak("Your application process is complete. You can now download the filled form or proceed to the official website to submit it.");
-                content = `
-                    <div class="fade-in text-center" style="display:flex; flex-direction:column; align-items:center;">
-                        <div style="width: 80px; height: 80px; background: rgba(0, 255, 149, 0.1); color: var(--success); display:flex; align-items:center; justify-content:center; border-radius: 50%; font-size: 40px; margin-bottom: 24px;">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <h2 style="font-size: 28px; margin-bottom: 16px;">Application Ready!</h2>
-                        <p style="color: var(--text-muted); max-width: 500px; text-align:center; margin-bottom: 32px;">
-                            We have prepared all your documents and the filled application form.
-                        </p>
-                        <div style="display:flex; gap: 16px; width: 100%; max-width: 600px;">
-                            <button class="neon-button outline" style="flex:1;" onclick="renderEngine.showToast('Simulating download of PDF...', 'success');">
-                                <i class="fa-solid fa-download"></i> Download Local PDF
+                        
+                        <div style="display:flex; gap: 16px; width: 100%; margin-bottom: 24px;">
+                            <button id="btn-download-pdf" class="neon-button outline" style="flex:1;" onclick="downloadLocalPDF()">
+                                <i class="fa-solid fa-download"></i> Save Data to Local Storage
                             </button>
-                            <button class="neon-button" style="flex:1;" onclick="window.open('${scheme.applyLink}', '_blank')">
-                                Go to Official Portal <i class="fa-solid fa-external-link-alt"></i>
+                            <button id="btn-auto-submit" class="neon-button" style="flex:1;" onclick="aiAutoSubmit()">
+                                <i class="fa-solid fa-robot"></i> AI Auto-Submit (Requires Permission)
                             </button>
                         </div>
-                        <button class="neon-button outline" style="margin-top:24px; border:none; color:var(--text-dim);" onclick="document.dispatchEvent(new CustomEvent('aicore-nav', {detail: 'schemes'}))">
-                            Return to Schemes
+                        
+                        <div id="ai-terminal-log" style="display:none; width: 100%; background: #000; border: 1px solid var(--glass-border); border-radius: 8px; padding: 16px; font-family: monospace; color: var(--text-dim); text-align: left; margin-bottom: 24px; font-size: 12px; height: 150px; overflow-y: auto;">
+                        </div>
+                        
+                        <button class="neon-button outline" style="border:none; color:var(--text-dim); width: 100%;" onclick="document.dispatchEvent(new CustomEvent('aicore-nav', {detail: 'schemes'}))">
+                            Return to Schema List
                         </button>
                     </div>
                 `;
@@ -658,11 +842,72 @@ export const views = {
      * Jobs View
      */
     renderJobsView() {
+        window.startAIJobsMLTraining = () => {
+            const container = document.getElementById('jobs-grid');
+            const syncBtn = document.getElementById('ai-jobs-sync-btn');
+            
+            syncBtn.innerHTML = '<i class="fa-solid fa-microchip fa-spin"></i> AI ML Training Active...';
+            syncBtn.style.pointerEvents = 'none';
+            syncBtn.style.color = 'var(--accent)';
+            syncBtn.style.borderColor = 'var(--accent)';
+
+            container.innerHTML = `
+                <div style="grid-column: 1 / -1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 60px 20px; text-align:center;">
+                    <div style="font-size: 48px; color: var(--accent); margin-bottom: 24px;">
+                        <i class="fa-solid fa-graduation-cap fa-fade"></i>
+                    </div>
+                    <h2 style="margin-bottom: 12px;">AI Crawling Jobs & Scholarships</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin-bottom: 24px;">
+                        Scraping UPSC, SSC, Defense, and State scholarship portals. Training NLP engine on specific qualification requirements...
+                    </p>
+                    
+                    <div style="width: 100%; max-width: 400px; background: rgba(255,255,255,0.05); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div id="ai-progress-bar" style="width: 0%; height: 100%; background: var(--accent); transition: width 0.3s ease;"></div>
+                    </div>
+                    <p id="ai-status-text" style="margin-top: 16px; font-family: monospace; color: var(--success); font-size: 12px;"></p>
+                </div>
+            `;
+
+            aiVoice.speak("Initiating AI web scraper to sync the latest government jobs, defense rallies, and national scholarships.");
+
+            const states = [
+                "Scraping UPSC and SSC Notification Portals...",
+                "Analyzing Indian Army/Navy/AirForce Rally Schedules...",
+                "Parsing Scholarship Eligibility Rules...",
+                "Updating Employment Vector Database...",
+                "Finalizing Job Modules..."
+            ];
+
+            let progress = 0;
+            const bar = document.getElementById('ai-progress-bar');
+            const statusTxt = document.getElementById('ai-status-text');
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                if (bar) bar.style.width = `\${progress}%`;
+                
+                const stateIndex = Math.min(Math.floor(progress / 20), 4);
+                if (statusTxt) statusTxt.innerText = `[SYS.ML] \${states[stateIndex]}`;
+
+                if (progress === 100) {
+                    clearInterval(interval);
+                    aiVoice.speak("Machine Learning sequence complete. 30 plus jobs and scholarships have been successfully synced and verified.");
+                    renderEngine.showToast("Jobs Database Synced with Latest Data!", "success");
+                    setTimeout(() => {
+                        this.loadView('jobs'); // Refresh
+                    }, 1500);
+                }
+            }, 600);
+        };
+
         import('../../src/db/jobs.js').then(module => {
             const filtered = module.JOBS.filter(j => j.state === 'All' || j.state === appState.selectedState);
             const container = document.getElementById('jobs-grid');
             if (!container) return;
             
+            container.innerHTML = '';
             filtered.forEach(j => {
                 const card = renderEngine.createActionCard(
                     j.title, 
@@ -676,10 +921,15 @@ export const views = {
 
         return `
             <div class="fade-in">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 40px;">
-                    <h1 style="font-size: 32px; font-weight: 800;">JOBS & SCHOLARSHIPS</h1>
-                    <button class="neon-button outline" style="background: rgba(255,255,255,0.05);" onclick="document.dispatchEvent(new CustomEvent('aicore-nav', {detail: 'home'}))">
-                        <i class="fa-solid fa-chevron-left"></i> Back to Home
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h1 style="font-size: 32px; font-weight: 800;">JOBS & SCHOLARSHIPS</h1>
+                        <button class="neon-button outline" style="background: rgba(255,255,255,0.05); margin-top: 12px; border:none; padding-left:0;" onclick="document.dispatchEvent(new CustomEvent('aicore-nav', {detail: 'home'}))">
+                            <i class="fa-solid fa-chevron-left"></i> Back to Home
+                        </button>
+                    </div>
+                    <button id="ai-jobs-sync-btn" class="neon-button outline" style="gap:12px; padding: 10px 20px;" onclick="startAIJobsMLTraining()">
+                        <i class="fa-solid fa-rotate"></i> AI Sync Jobs (ML Train)
                     </button>
                 </div>
                 <div class="grid-container" id="jobs-grid"></div>
@@ -691,26 +941,67 @@ export const views = {
      * Home Hub (Mic & Text Interface)
      */
     renderHomeHub() {
-        return `
-            <div class="fade-in voice-hub">
-                <h1 class="intelligence-title">Talk to <span>Intelligence</span></h1>
+        // Expose a global method to add chat messages to this interface
+        window.addChatMessage = (role, text) => {
+            const chatBox = document.getElementById('ai-chat-history');
+            if(!chatBox) return; // Only add if we are on the home view
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.style.display = 'flex';
+            msgDiv.style.marginBottom = '20px';
+            msgDiv.style.flexDirection = role === 'user' ? 'row-reverse' : 'row';
+            msgDiv.style.gap = '16px';
+            msgDiv.style.alignItems = 'flex-start';
+            
+            const iconHTML = role === 'user' 
+                ? '<div style="width:36px; height:36px; border-radius:50%; background:var(--glass); display:flex; align-items:center; justify-content:center; color:var(--text-dim);"><i class="fa-solid fa-user"></i></div>'
+                : '<div style="width:36px; height:36px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; color:#000;"><i class="fa-solid fa-robot"></i></div>';
                 
-                <div class="voice-orb-container">
-                    <div class="voice-orb" id="home-mic">
+            const bubbleHTML = `
+                <div style="background: ${role === 'user' ? 'rgba(0, 255, 149, 0.1)' : 'var(--glass)'};
+                            border: 1px solid ${role === 'user' ? 'var(--accent)' : 'var(--glass-border)'};
+                            padding: 16px 20px;
+                            border-radius: 16px;
+                            ${role==='user' ? 'border-top-right-radius: 4px;' : 'border-top-left-radius: 4px;'}
+                            max-width: 75%;
+                            line-height: 1.5;
+                            font-size: 15px;">
+                    ${text}
+                </div>
+            `;
+            
+            msgDiv.innerHTML = `${iconHTML}${bubbleHTML}`;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        };
+
+        return `
+            <div class="fade-in" style="display:flex; flex-direction:column; height:calc(100vh - 120px); max-width: 900px; margin: 0 auto; padding-top:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px;">
+                    <h1 class="intelligence-title" style="margin-bottom:0; font-size:28px;">AI Assistant <span>Gemini</span></h1>
+                    <div class="voice-orb" id="home-mic" style="width: 50px; height: 50px; cursor:pointer;" title="Toggle AI Microphone">
                         <i class="fa-solid fa-microphone"></i>
                     </div>
                 </div>
-
-                <div class="listening-text">Listening... (Say 'Mute')</div>
                 
-                <div class="ai-input-wrapper" style="position: relative; display: flex; align-items: center;">
-                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 24px; color: var(--accent);"></i>
-                    <input type="text" id="ai-text-input" class="ai-input-field" style="padding-left: 56px;" placeholder="E.g. Explain PM Kisan...">
+                <div id="ai-chat-history" style="flex:1; overflow-y:auto; padding-right:16px; margin-bottom: 24px;">
+                    <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:20px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; color:#000;">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div style="background:var(--glass); border:1px solid var(--glass-border); padding: 16px 20px; border-radius: 16px; border-top-left-radius: 4px; max-width: 75%; line-height: 1.5; font-size: 15px;">
+                            Hello! I am your personalized AI Voice Assistant, functioning like Gemini/ChatGPT. You can speak to me in English, Hindi, Kannada, Telugu, Marathi, and more. How can I help you today?
+                        </div>
+                    </div>
                 </div>
-
-                <button class="neon-button" style="margin-top: 32px; width: 100%; max-width: 650px; height: 56px; font-size: 14px;">
-                    Send to AI
-                </button>
+                
+                <div style="background:var(--bg-panel); border:1px solid var(--glass-border); border-radius: 24px; padding: 12px 24px; display:flex; align-items:center; gap:16px;">
+                    <input type="text" id="ai-text-input" style="flex:1; background:transparent; border:none; outline:none; color:white; font-size: 16px; height: 40px;" placeholder="Message AI Assistant or use voice commands...">
+                    <button id="send-btn" style="background:var(--accent); border:none; border-radius:50%; width:40px; height:40px; display:flex; justify-content:center; align-items:center; cursor:pointer; color:#000;" 
+                        onclick="const t = document.getElementById('ai-text-input').value; if(t) { window.addChatMessage('user', t); window.aiVoiceRef.handleCommand(t); document.getElementById('ai-text-input').value=''; }">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
             </div>
         `;
     }

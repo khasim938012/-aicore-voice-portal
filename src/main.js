@@ -2,6 +2,7 @@ import '../style.css';
 import { appState } from './core/state.js';
 import { aiVoice } from './core/voiceService.js';
 import { views } from './ui/views.js';
+import { aiLearningEngine } from './core/aiEngine.js';
 
 /**
  * AICORE 2.0 Main Entry Point
@@ -10,6 +11,26 @@ import { views } from './ui/views.js';
 async function init() {
     console.log("AICORE 2.0 Booting...");
     
+    // Expose aiVoice for inline handlers
+    window.aiVoiceRef = aiVoice;
+
+    // Attach Global Self-Learning AI Error Handler
+    window.onerror = function(message, source, lineno, colno, error) {
+        return aiLearningEngine.analyzeError(message, source, lineno, colno, error);
+    };
+
+    window.addEventListener('unhandledrejection', function(event) {
+        aiLearningEngine.analyzeError(event.reason.message || event.reason, 'promise', 0, 0, event.reason);
+        event.preventDefault(); // Suppress default
+    });
+
+    // Secret developer shortcut to test AI healing (Press Shift+A)
+    document.addEventListener('keydown', (e) => {
+        if(e.shiftKey && e.key === 'A') {
+            aiLearningEngine.triggerSimulatedFailure();
+        }
+    });
+
     // Initialize Voice Assistant
     if (appState.isLoggedIn) {
         aiVoice.init();
@@ -45,7 +66,9 @@ async function init() {
         if (e.key === 'Enter') {
             const input = document.getElementById('ai-text-input');
             if (input && document.activeElement === input && input.value.trim()) {
-                aiVoice.handleCommand(input.value.trim());
+                const text = input.value.trim();
+                if (window.addChatMessage) window.addChatMessage('user', text);
+                aiVoice.handleCommand(text);
                 input.value = '';
             }
         }
